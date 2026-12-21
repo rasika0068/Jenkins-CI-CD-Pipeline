@@ -1,4 +1,3 @@
-
 pipeline {
     agent any
 
@@ -30,14 +29,21 @@ pipeline {
                 sh 'mvn package'
             }
         }
+
+        stage('Deploy to Tomcat') {
+            steps {
+                echo 'Deploying application to Tomcat'
+                sh 'cp target/jenkins-cicd-demo.war /var/lib/tomcat10/webapps/'
+            }
+        }
     }
 
     post {
         success {
-            echo 'Build completed successfully!'
+            echo 'Build and deployment completed successfully!'
         }
         failure {
-            echo 'Build failed. Check the console output.'
+            echo 'Build or deployment failed. Check the console output.'
         }
     }
 }
